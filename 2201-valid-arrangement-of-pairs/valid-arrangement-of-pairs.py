@@ -1,28 +1,27 @@
+from collections import defaultdict
+
 class Solution:
     def validArrangement(self, pairs: List[List[int]]) -> List[List[int]]:
-        # graph represents adjacency list, inOutDeg tracks in/out degree difference
-        graph = defaultdict(list)
-        inOutDeg = defaultdict(int)
-
-        # Build graph and count in/out degrees
-        for start, end in pairs:
-            graph[start].append(end)
-            inOutDeg[start] += 1  # out-degree
-            inOutDeg[end] -= 1    # in-degree
-
-        # Find starting node 
-        startNode = pairs[0][0] 
-        for node in inOutDeg:
-            if inOutDeg[node] == 1:
-                startNode = node
+        adj = defaultdict(list)
+        deg = defaultdict(int)
+        for u, v in pairs:
+            adj[u].append(v)
+            deg[u] += 1
+            deg[v] -= 1
+        start = pairs[0][0]
+        for k, d in deg.items():
+            if d == 1:
+                start = k
                 break
-
-        path = []
-        def dfs(curr):
-            while graph[curr]:
-                nextNode = graph[curr].pop()
-                dfs(nextNode)
-                path.append((curr, nextNode))
-
-        dfs(startNode)
-        return path[::-1]
+        stack = [start]
+        res = []
+        while stack:
+            a = adj[stack[-1]]
+            if a:
+                stack.append(a.pop())
+            else:
+                u = stack.pop()
+                if stack:
+                    res.append([stack[-1], u])
+        res.reverse()
+        return res
