@@ -1,12 +1,7 @@
-class Solution:
-    def kthDistinct(self, arr: List[str], k: int) -> str:
-        distinct_count = 0
-        for i in range(len(arr)):
-            if self.isDistinct(arr, i):
-                distinct_count += 1
-                if distinct_count == k:
-                    return arr[i]
-        return ""
+from collections import Counter
 
-    def isDistinct(self, arr: List[str], index: int) -> bool:
-        return arr.count(arr[index]) == 1
+class Solution:
+    def kthDistinct(self, arr: list[str], k: int) -> str:
+        counts = Counter(arr)
+        distincts = [s for s in arr if counts[s] == 1]
+        return distincts[k - 1] if len(distincts) >= k else ""         
